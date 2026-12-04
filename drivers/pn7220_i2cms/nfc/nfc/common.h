@@ -1,6 +1,6 @@
 /******************************************************************************
  * Copyright (C) 2015, The Linux Foundation. All rights reserved.
- * Copyright 2019-2023 NXP
+ * Copyright 2019-2023,2026 NXP
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -66,7 +66,7 @@ typedef struct {
 /* command response timeout */
 #define NCI_CMD_RSP_TIMEOUT_MS		(2000)
 /* Time to wait for issuing read */
-#define IRQ_TO_READ_DELAY		(100)
+#define IRQ_TO_READ_DELAY		(150)
 /* Time to wait for NFCC to be ready again after any change in the GPIO */
 #define NFC_GPIO_SET_WAIT_TIME_US	(10000)
 /* Time to wait for IRQ low during write 5*3ms */
