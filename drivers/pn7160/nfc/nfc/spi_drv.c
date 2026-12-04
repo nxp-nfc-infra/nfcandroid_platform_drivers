@@ -1,6 +1,6 @@
 /******************************************************************************
  * Copyright (C) 2015, The Linux Foundation. All rights reserved.
- * Copyright 2013-2021,2023 NXP
+ * Copyright 2013-2021,2023, 2026 NXP
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -468,11 +468,9 @@ err_mutex_destroy:
 err_free_gpio:
 	gpio_free_all(nfc_dev);
 err_free_tmp_read_kbuf:
-	if(spi_dev)
-		kfree(spi_dev->tmp_read_kbuf);
+	kfree(spi_dev->tmp_read_kbuf);
 err_free_tmp_write_kbuf:
-	if(spi_dev)
-		kfree(spi_dev->tmp_write_kbuf);
+	kfree(spi_dev->tmp_write_kbuf);
 err_free_write_kbuf:
 	kfree(nfc_dev->write_kbuf);
 err_free_read_kbuf:
@@ -496,10 +494,13 @@ int nfc_spi_dev_remove(struct spi_device *client)
 		ret = -ENODEV;
 		return ret;
 	}
+	mutex_lock(&nfc_dev->dev_ref_mutex);
 	if (nfc_dev->dev_ref_count > 0) {
+		mutex_unlock(&nfc_dev->dev_ref_mutex);
 		pr_err("%s: device already in use\n", __func__);
 		return -EBUSY;
 	}
+	mutex_unlock(&nfc_dev->dev_ref_mutex);
 	device_init_wakeup(&client->dev, false);
 	free_irq(client->irq, nfc_dev);
 	nfc_misc_unregister(nfc_dev, DEV_COUNT);
